@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSFriYiBa</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="appBackground" class="app-background" aria-hidden="true"></div>
+  <canvas id="snowCanvas" class="snow-canvas hidden" aria-hidden="true"></canvas>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <h1>CSFriYiBa</h1>
+        <p>根据国家、年龄、战队和 Major 数，猜出目标 Counter-Strike 选手。</p>
+      </div>
+      <div class="hero-actions">
+        <button id="settingsButton" type="button" class="secondary" aria-label="打开设置">⚙ 设置</button>
+        <button id="newRoundButton" type="button" class="secondary">新回合</button>
+      </div>
+    </section>
+
+    <section class="status-row" aria-live="polite">
+      <span id="statusText">正在初始化...</span>
+      <span id="cacheText"></span>
+      <span id="poolText">题库：CS大王</span>
+      <span id="attemptText">已猜 0/10 次</span>
+    </section>
+
+    <section class="game-panel">
+      <div class="input-card">
+        <label for="guessInput">输入选手 ID 或昵称</label>
+        <input id="guessInput" type="text" autocomplete="off" placeholder="例如：ZywOo、m0NESY、donk">
+        <div id="suggestions" class="suggestions"></div>
+        <div class="button-row">
+          <button id="submitGuessButton" type="button">提交猜测</button>
+          <button id="surrenderButton" type="button" class="surrender-button" aria-label="投降并查看答案">
+            <span class="surrender-mascot" aria-hidden="true"></span>
+            <span>认输喵~</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="rules-card">
+        <h2>规则说明</h2>
+        <p>每次输入一名选手后，系统会对比你的猜测与目标选手在国家、年龄、角色、战队和 Major 数上的差异。</p>
+        <p>绿色表示完全匹配，黄色表示接近，红色表示较远或不匹配；国家接近按地理位置判断，年龄和 Major 数会用箭头提示高低方向，角色与战队按文本完全匹配判断。</p>
+      </div>
+    </section>
+
+    <section id="resultCard" class="result-card hidden">
+      <h2 id="resultTitle">结果</h2>
+      <p id="resultDescription"></p>
+      <a id="resultLink" class="hidden" href="#" target="_blank" rel="noreferrer">查看选手资料</a>
+      <div class="button-row">
+        <button id="retryRoundButton" type="button" class="hidden">再来</button>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>选手</th>
+            <th>国家</th>
+            <th>年龄</th>
+            <th>角色</th>
+            <th>战队</th>
+            <th>Major 数</th>
+          </tr>
+        </thead>
+        <tbody id="historyTableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="answerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="answerModalTitle">
+    <div class="modal-panel">
+      <h2 id="answerModalTitle">本局结束</h2>
+      <img id="answerModalImage" class="modal-image hidden" src="" alt="选手照片">
+      <p id="answerModalDescription"></p>
+      <div class="button-row">
+        <button id="answerModalCloseButton" type="button" class="secondary">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-panel settings-panel">
+      <div class="settings-header">
+        <h2 id="settingsModalTitle">设置</h2>
+        <button id="settingsCloseButton" type="button" class="secondary">关闭</button>
+      </div>
+      <div class="settings-layout">
+        <aside class="settings-sidebar" aria-label="设置分栏">
+          <button id="settingsTabPool" type="button" class="settings-tab active">题库</button>
+          <button id="settingsTabBackground" type="button" class="settings-tab">背景</button>
+        </aside>
+        <section class="settings-content">
+          <div id="settingsPanelPool" class="settings-section">
+            <h3>题库</h3>
+            <p class="settings-description">选择想要游玩的题库。切换题库后会立即刷新当前游戏并只加载该题库内容。</p>
+            <div id="poolOptions" class="pool-options"></div>
+          </div>
+          <div id="settingsPanelBackground" class="settings-section hidden">
+            <h3>背景</h3>
+            <div id="backgroundOptions" class="background-options"></div>
+            <label class="toggle-option">
+              <input id="snowEffectToggle" type="checkbox">
+              <span class="toggle-switch" aria-hidden="true"></span>
+              <span class="toggle-option-text">下雪粒子特效</span>
+            </label>
+            <div class="background-upload-card">
+              <div>
+                <h4>自定义背景</h4>
+              </div>
+              <input id="backgroundUploadInput" type="file" accept="image/*" class="hidden">
+              <button id="backgroundUploadButton" type="button" class="secondary">上传背景图</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="button-row">
+        <button id="settingsSaveButton" type="button">应用设置</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

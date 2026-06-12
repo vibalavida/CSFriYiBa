@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+</head>
+<body>
+<script>
+    let lang = (navigator.language || 'zh-CN').toLowerCase() || 'zh-cn';
+    let href = window.location.href;
+    try {
+        const url = new URL(href);
+        url.searchParams.set('lang', lang);
+        window.location.href = url.toString();
+    } catch (e) {
+        const hashIndex = href.indexOf('#');
+        const [base, hash] = hashIndex === -1 ? [href, ''] : [href.slice(0, hashIndex), href.slice(hashIndex)];
+        const newBase = base.includes('?') ? (base + "&lang=" +encodeURIComponent(lang)) : (base + "?lang=" +encodeURIComponent(lang));
+        window.location.href = newBase + hash;
+    }
+</script>
+</body>
+</html>

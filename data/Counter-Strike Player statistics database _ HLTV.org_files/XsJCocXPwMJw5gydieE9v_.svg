@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="149" height="149" viewBox="0 0 149 149" fill="none">
+<rect width="149" height="149" fill="#F9E708"/>
+<rect width="149" height="149" fill="#F9E708"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M137.08 29.8V11.92H59.6L41.72 11.92V29.8V41.72V59.6L41.72 119.2H29.8V11.92H11.92L11.92 119.2L11.92 137.08H29.8H41.72H59.6H71.52H89.4H119.2L137.08 137.08V119.2V89.4V71.52H119.2H89.4L71.52 71.52V89.4L71.52 119.2H59.6V59.6L137.08 59.6V41.72L59.6 41.72V29.8L137.08 29.8ZM119.2 89.4H89.4V119.2L119.2 119.2V89.4Z" fill="black"/>
+</svg>

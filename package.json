@@ -1,0 +1,12 @@
+{
+  "name": "cs-friyi-ba",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Counter-Strike player guessing game powered by api.csapi.de",
+  "scripts": {
+    "start": "node server.js",
+    "build:players": "node buildPlayersFromHltvHtml.js",
+    "build:players:retry-invalid": "node buildPlayersFromHltvHtml.js --retry-invalid",
+    "build:top-bro-pool": "node buildTopBroPool.js"
+  }
+}
