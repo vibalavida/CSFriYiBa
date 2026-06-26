@@ -12,6 +12,7 @@ CS 弗一把？
 - 如需更新数据库，请放置 HLTV 最新首页的 HTML 文件到：
   - `.\data\Counter-Strike Player statistics database _ HLTV.org.html`
   - `.\data\top_bro_player\***.html` （TOP 哥榜单）
+  - `.\data\major_player\***.html` （major大王）
 再跑如下命令更新，请看“生成选手数据”。
 
 ## 运行方式
@@ -37,6 +38,7 @@ cd ./CSFriYiBa
 npm run build:players
 npm run build:players:retry-invalid # 重试所有选手中的失败数据
 npm run build:top-bro-pool  # 更新 TOP 哥榜单
+npm run build:major-pool  # 更新 major大王
 ```
 
 - 如果你的 HTML 文件名不同，也可以直接指定路径：
@@ -70,6 +72,23 @@ npm run build:top-bro-pool
   - 如果存在 `.\data\top_bro_team\` 下的战队榜单 HTML，也会一并提取战队名单
   - 如果暂时没有战队 HTML，就继续使用内置的 Top30 战队兜底名单
 - 生成完成后，重启服务即可让设置里的 `TOP哥榜单` 题库使用最新配置
+
+## 更新 major大王
+
+- 把参与过 Major 的选手榜单 HTML 放到：
+  - `.\data\major_player\`
+- 然后运行：
+
+```bash
+cd ./CSFriYiBa
+npm run build:major-pool
+```
+
+- 这条命令会生成：
+  - `.\data\major_pool.json`
+- 服务端会基于总榜 `players.json`，按 `major_pool.json` 中的选手名单筛选 `major大王` 题库。
+- 如果暂时没有生成 `major_pool.json`，服务端会兜底使用 `majors > 0` 筛选。
+- 生成完成后，重启服务即可让设置里的 `major大王` 题库使用最新配置。
 
 ## 字段来源
 

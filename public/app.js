@@ -18,6 +18,12 @@ const DEFAULT_POOLS = [
     name: 'TOP哥榜单',
     description: '由近三个月 Top30 战队成员，加上近三个月 Top50 选手合并组成，适合常规游玩。',
     count: null
+  },
+  {
+    id: 'major-king',
+    name: 'major大王',
+    description: '只包含参与过 Major 的选手。',
+    count: null
   }
 ];
 const BACKGROUND_PRESETS = [

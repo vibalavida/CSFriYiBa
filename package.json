@@ -7,6 +7,7 @@
     "start": "node server.js",
     "build:players": "node buildPlayersFromHltvHtml.js",
     "build:players:retry-invalid": "node buildPlayersFromHltvHtml.js --retry-invalid",
-    "build:top-bro-pool": "node buildTopBroPool.js"
+    "build:top-bro-pool": "node buildTopBroPool.js",
+    "build:major-pool": "node buildMajorPool.js"
   }
 }

@@ -9,6 +9,7 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const DATASET_PATH = path.join(__dirname, 'data', 'players.json');
 const TOP_BRO_POOL_PATH = path.join(__dirname, 'data', 'top_bro_pool.json');
+const MAJOR_POOL_PATH = path.join(__dirname, 'data', 'major_pool.json');
 const FALLBACK_PLAYERS = [
   { id: 21167, name: 'donk', team: 'Spirit', teamId: 7020, country: 'Russia', age: 19, majors: 0, rank: 1, profileUrl: 'https://www.hltv.org/player/21167/donk' },
   { id: 11893, name: 'zywoo', team: 'Vitality', teamId: 9565, country: 'France', age: 26, majors: 1, rank: 2, profileUrl: 'https://www.hltv.org/player/11893/zywoo' },
@@ -21,6 +22,7 @@ const FALLBACK_PLAYERS = [
 let playerCache = [];
 let cacheUpdatedAt = 0;
 let topBroPoolCache = null;
+let majorPoolCache = null;
 const SEARCH_RESULT_LIMIT = 10;
 const DEFAULT_POOL_ID = 'all-gods';
 const POPULARITY_BOOSTS = new Map([
@@ -150,6 +152,11 @@ const QUESTION_POOLS = [
     id: 'top-bro',
     name: 'TOP哥榜单',
     description: '由近三个月 Top30 战队成员，加上近三个月 Top50 选手合并组成，适合常规游玩。'
+  },
+  {
+    id: 'major-king',
+    name: 'major大王',
+    description: '只包含参与过 Major 的选手。'
   }
 ];
 
@@ -185,20 +192,56 @@ async function ensureTopBroPoolLoaded() {
   return topBroPoolCache;
 }
 
-async function filterPlayersByPool(players, poolId) {
-  if (poolId !== 'top-bro') {
-    return players;
+async function loadMajorPoolConfig() {
+  try {
+    const raw = await fs.readFile(MAJOR_POOL_PATH, 'utf8');
+    const parsed = JSON.parse(raw);
+    return {
+      playerNames: Array.isArray(parsed.playerNames) ? parsed.playerNames : []
+    };
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      return {
+        playerNames: []
+      };
+    }
+    throw error;
+  }
+}
+
+async function ensureMajorPoolLoaded() {
+  if (majorPoolCache) {
+    return majorPoolCache;
   }
 
-  const topBroPool = await ensureTopBroPoolLoaded();
-  const topBroPlayerSet = new Set(topBroPool.playerNames.map((name) => normalizeSearchValue(name)));
-  const topBroTeamSet = new Set(topBroPool.teamNames.map((name) => normalizeSearchValue(name)));
+  majorPoolCache = await loadMajorPoolConfig();
+  return majorPoolCache;
+}
 
-  return players.filter((player) => {
-    const normalizedName = normalizeSearchValue(player.name);
-    const normalizedTeam = normalizeSearchValue(player.team);
-    return topBroPlayerSet.has(normalizedName) || topBroTeamSet.has(normalizedTeam);
-  });
+async function filterPlayersByPool(players, poolId) {
+  if (poolId === 'top-bro') {
+    const topBroPool = await ensureTopBroPoolLoaded();
+    const topBroPlayerSet = new Set(topBroPool.playerNames.map((name) => normalizeSearchValue(name)));
+    const topBroTeamSet = new Set(topBroPool.teamNames.map((name) => normalizeSearchValue(name)));
+
+    return players.filter((player) => {
+      const normalizedName = normalizeSearchValue(player.name);
+      const normalizedTeam = normalizeSearchValue(player.team);
+      return topBroPlayerSet.has(normalizedName) || topBroTeamSet.has(normalizedTeam);
+    });
+  }
+
+  if (poolId === 'major-king') {
+    const majorPool = await ensureMajorPoolLoaded();
+    const majorPlayerSet = new Set(majorPool.playerNames.map((name) => normalizeSearchValue(name)));
+    if (!majorPlayerSet.size) {
+      return players.filter((player) => Number(player.majors) > 0);
+    }
+
+    return players.filter((player) => majorPlayerSet.has(normalizeSearchValue(player.name)));
+  }
+
+  return players;
 }
 
 async function getPlayersForPool(players, poolId) {
